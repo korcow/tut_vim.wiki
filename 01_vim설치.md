@@ -1,5 +1,7 @@
 # vim 설치하기
 
+[![동영상](https://i.ytimg.com/vi/SSu822Lgta8/0.jpg)](https://youtu.be/SSu822Lgta8 "동영상")
+
 대부분의 Unix계열은 기본으로 vim이 설치 되어 있습니다.
 vim은 별도로 설치 하지 않아도 됩니다.
 윈도우 계열은 vim.org에서 자신의 운영체제에 맞는 버젼을 다운받아 설치 하면 됩니다.
@@ -23,6 +25,5 @@ $ suso apt-get install gvim
 ``sh
 alias vi=gvim -v
 ``
-[![준비중](https://i.ytimg.com/vi/111/0.jpg)](https://youtu.be/111 "준비중")
 
 
