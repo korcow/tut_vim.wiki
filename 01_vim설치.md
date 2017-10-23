@@ -26,4 +26,4 @@ $ suso apt-get install gvim
 alias vi=gvim -v
 ``
 
-
+새로고침 
