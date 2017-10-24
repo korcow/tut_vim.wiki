@@ -8,13 +8,28 @@
 ## git 설치
 
 ```sh
+# centos
 $sudo yum install git
+
+# ubuntu
+$sudo apt_get install git
+
+# macos
+$brew install git
 ```
+
 - sudo 가붙은 명령은 관리자 비밀번호 입력해야 합니다.
 
 ## gvim설치
 ```sh
+# centos
 $sudo yum install gvim
+
+# ubuntu
+$sudo apt_get install gvim
+
+# macos
+$brew install macvim
 ```
 
 - gvim을 설치하는 이유는 클립보드로 복사, 붙여넣기를 해야 하기 때문입니다.
@@ -229,16 +244,17 @@ set nu		" 줄번호를 보여줌
 
 " 탭설정 하기
 set ts=4	" 탭의 4의 공백 폭을 
-"set sts=4	 "탭을 눌렀을 때 스페이스(ascii-0x20) 4개가 삽입되도록 합니다.
-"set sw=4	 "'<'나 '>'키로 줄 전체를 밀거나 당길 때 참조되는 폭입니다.
-"set et		 "set expandtab 탭을 공백으로 바꿈
-"retab		 "et를 다시 적용
+set sts=4	 "탭을 눌렀을 때 스페이스(ascii-0x20) 4개가 삽입되도록 합니다.
+set sw=4	 "'<'나 '>'키로 줄 전체를 밀거나 당길 때 참조되는 폭입니다.
+set et		 "set expandtab 탭을 공백으로 바꿈
+"retab		 "vim 사용중 탭이 공백으로 바뀌지 않은 경우 et를 다시 적용
 set bs+=indent,eol,start	"들여쓰기된 스페이스를 지울 때 백스페이스를 여러번 누르지 않도록 하기 위해 sts 설정값만큼 백스페이스가 적용됩니다.
 
 "==========    instant_markdown     ======================
 "마크다운 문서를 작성시 브라우저로 미리 보기
 "let g:instant_markdown_slow = 1
-let g:instant_markdown_autostart = 1 "자동실행 방지 0
+"자동실행 방지 0
+let g:instant_markdown_autostart = 1 
 
 "========     vim_markdown    ============================
 " 마크다운 편집을 도와줌
@@ -258,20 +274,20 @@ au FileType c map <F5> :w<Enter>:!gcc % -o %<.o<Enter>:!./%<.o<Enter>
 au FileType python map <F5> :w<Enter>:!python %<Enter>
 au FileType rube map <F5> :w<Enter>:!rube %<Enter>
 
-
 "외부에서 파일변경시 자동으로 읽어들임
 "이클립스, xcode 사용시 
 set autoread< 
 
-"클립보드사용
+"gvim설치시, 클립보드사용
 set clipboard=unnamed
 
 "===============   airline    ===============
 " 화이트 스페이스 체크 안함. 
 let g:airline#extensions#whitespace#enabled = 0		
+" 확장탭라인을 사용
 let g:airline#extensions#tabline#enabled = 1 
 " vim-airline 버퍼 목록 켜기
-" let g:airline#extensions#tabline#fnamemod = ':t' 
+"let g:airline#extensions#tabline#fnamemod = ':t' 
 " vim-airline 버퍼 목록 파일명만 출력
 " let g:airline#extensions#tabline#buffer_nr_show = 1 
 " buffer number를 보여준다
@@ -287,14 +303,17 @@ let g:solarized_termcolors=256
 
 let mapleader=","  " 리더키를 , 로 변경 주석처리하면 원상태
 nnoremap <Leader>ex !!$SHELL<CR> ",ex로 외부명령을 실행
-"nnoremap <Leader>rc :tabnew $MYVIMRC<CR> "새탭으로 오픈
-"nnoremap <Leader>rc :rightbelow vnew $MYVIMRC<CR>" 오른쪽에 오픈
-nnoremap <Leader>rc :e $MYVIMRC<CR> ",rc로 .vimrc파일 오픈
-"nnoremap <Leader>n :NERDTreeToggle<CR>
-"nnoremap <C-F> :NERDTreeFind<CR>
+"새탭으로 오픈
+"nnoremap <Leader>rc :tabnew $MYVIMRC<CR> 
+" 오른쪽에 오픈
+"nnoremap <Leader>rc :rightbelow vnew $MYVIMRC<CR>
+",rc로 .vimrc파일 오픈
+nnoremap <Leader>rc :e $MYVIMRC<CR> 
+nnoremap <Leader>n :NERDTreeToggle<CR>
+nnoremap <C-F> :NERDTreeFind<CR>
 
 "================  약어  (abbreviations)  ======================
-" snippet은 tab을 눌러야하고 약어는 자동으보 바뀜
+" snippet은 tab을 눌러야하고 약어는 자동으로 바뀜
 " snippet은 자동완성, 
 "ab la Los Angeles(L.A) 이렇게 사용해야함.
 "한글 약어는 안되는 단어도 있음, 한글 약어가 안될땐 snippet에 추가.
