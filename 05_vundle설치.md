@@ -127,39 +127,24 @@ filetype plugin indent on
 
 " Brief help
 " :PluginList       - 설치된 플러그인 목록 보기
-" :PluginInstall    - 플러그인설치; append `!` to update or just
+" :PluginInstall    - 플러그인설치; append`!` 추가된 플러그인만 설치
 " :PluginUpdate		- 플러그인 업데이트
-" :PluginSearch foo - 플러그인 검색; append `!` to refresh local cache
-" :PluginClean      - 사용하지 않은 플러그인 삭제; append `!` to auto-approve removal
+" :PluginSearch foo - 플러그인 검색; append`!` 로컬 캐시를 갱신 
+" :PluginClean      - 플러그인 삭제; append`!` 사용하지 않은 플러그인 삭제
 " .vimrc에 플러그인을 추가했으면
 ":w 저장 
 ":source %  ".vimrc 다시 로드
 ":PluginInstall				"플러그인 설치
 " http://vimawesome.com		"플러그인 조회 사이트
 " http://vimcast.org		"강좌
-" see :h vundle				"for more details or wiki for FAQ
-" Put your non-Plugin stuff after this line
-
-" Use Vim settings, rather than Vi settings (much better!).
-" This must be first, because it changes other options as a side effect.
+" see :h vundle				"도움말
 "============================================================="
-" An example for a vimrc file.
-"
-" Maintainer:	Bram Moolenaar <Bram@vim.org>
-" Last change:	2011 Apr 15
-"
-" To use it, copy it to
-"     for Unix and OS/2:  ~/.vimrc
-"	      for Amiga:  s:.vimrc
-"  for MS-DOS and Win32:  $VIM\_vimrc
-"	    for OpenVMS:  sys$login:.vimrc
 
 " When started as "evim", evim.vim will already have done these settings.
 if v:progname =~? "evim"
   finish
 endif
 
-" Use Vim settings, rather than Vi settings (much better!).
 " This must be first, because it changes other options as a side effect.
 set nocompatible
 
@@ -171,9 +156,10 @@ if has("vms")
 else
   set backup		" keep a backup file
 endif
+
 set history=50		" keep 50 lines of command line history
-set ruler		" show the cursor position all the time
-set showcmd		" display incomplete commands
+set ruler		    " show the cursor position all the time
+set showcmd		    " display incomplete commands
 set incsearch		" do incremental searching
 
 " For Win32 GUI: remove 't' flag from 'guioptions': no tearoff menu entries
@@ -241,7 +227,6 @@ if !exists(":DiffOrig")
 endif
 
 set nu		" 줄번호를 보여줌
-
 " 탭설정 하기
 set ts=4	" 탭의 4의 공백 폭을 
 set sts=4	 "탭을 눌렀을 때 스페이스(ascii-0x20) 4개가 삽입되도록 합니다.
@@ -257,7 +242,7 @@ set bs+=indent,eol,start	"들여쓰기된 스페이스를 지울 때 백스페�
 let g:instant_markdown_autostart = 1 
 
 "========     vim_markdown    ============================
-" 마크다운 편집을 도와줌
+" 마크다운 편집옵션
 let g:vim_markdown_folding_disabled = 1
 let g:vim_markdown_toc_autofit = 1
 let g:vim_markdown_math = 1
@@ -270,6 +255,10 @@ let g:vim_markdown_json_frontmatter = 1
 " c언어,pytyon
 " compile and Run
 " java는 eclipse에서 컴파일
+" :명령줄 실행
+" < 백스페이스
+" % 파일명
+" <Enter> 엔터입력<CR>과 동일
 au FileType c map <F5> :w<Enter>:!gcc % -o %<.o<Enter>:!./%<.o<Enter>
 au FileType python map <F5> :w<Enter>:!python %<Enter>
 au FileType rube map <F5> :w<Enter>:!rube %<Enter>
